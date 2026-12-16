@@ -1,0 +1,190 @@
+{
+  "name": "WF 02 - Base de Conocimientos Refugios del Monte",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8efb5219-0ce8-497d-93ba-1f74cee986cf",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d8fd1dd4-66e3-4fb3-82c5-88cd86517d5d",
+              "name": "contenido",
+              "value": " BASE DE CONOCIMIENTOS – REFUGIOS DEL MONTE  1. INFORMACIÓN GENERAL  Nombre: Refugios del Monte. Ubicación: Villa Yacanto de Calamuchita, provincia de Córdoba, Argentina. Tipo de alojamiento: Cabañas turísticas. Cantidad de unidades: 2 cabañas. Capacidad: 2 personas por cabaña. Capacidad total: 4 personas si se ocupan ambas cabañas.  2. COMODIDADES Y SERVICIOS  Cada cabaña cuenta con: - Cocina. - Baño privado. - Cama matrimonial. - Aire acondicionado. - Calefacción. - Wi-Fi. - Estacionamiento. - Jardín.  Servicios que NO ofrece el alojamiento: - No tiene pileta. - No tiene parrilla.  El agente nunca debe ofrecer servicios que no estén incluidos en esta lista.  3. TARIFAS SIMULADAS  Los siguientes valores son ficticios y se utilizan exclusivamente para las pruebas del proyecto.  Precios por noche y por cabaña: - Temporada baja: $80.000. - Temporada media: $100.000. - Temporada alta: $130.000. - Fines de semana largos y feriados: $150.000.  Los precios están expresados en pesos argentinos. El agente debe aclarar que son tarifas de simulación y que están sujetas a confirmación.  4. CONDICIONES DE RESERVA SIMULADAS  - Estadía mínima: 2 noches. - Check-in: desde las 14:00. - Check-out: hasta las 10:00. - Para reservar se solicita una seña del 30%. - El saldo se abona al ingresar. - Medios de pago: transferencia bancaria y efectivo. - Desayuno no incluido. - No se permiten mascotas. - La limpieza durante la estadía se coordina con el responsable. - Las cancelaciones deben consultarse con el responsable.  Estas condiciones son ficticias y se utilizan para simular el funcionamiento del agente.  5. DISPONIBILIDAD Y RESERVAS  El alojamiento tiene 2 cabañas para 2 personas cada una.  El agente debe solicitar: - Nombre del interesado. - Fecha de ingreso. - Fecha de salida. - Cantidad de huéspedes.  El agente nunca debe inventar disponibilidad ni confirmar reservas automáticamente.  Cuando un huésped quiera reservar, debe registrar sus datos y aclarar que la reserva queda pendiente de confirmación humana.  6. INFORMACIÓN TURÍSTICA  Refugios del Monte está ubicado en Villa Yacanto de Calamuchita, Córdoba.  En la zona se pueden encontrar: - Ríos y arroyos. - Senderos para caminatas. - Paisajes serranos. - Restaurantes y propuestas gastronómicas. - Actividades de contacto con la naturaleza.  El agente puede orientar a los huéspedes sobre estas actividades, pero no debe inventar distancias, horarios, precios ni condiciones de acceso.  7. PREGUNTAS FRECUENTES  ¿Dónde está ubicado Refugios del Monte? En Villa Yacanto de Calamuchita, Córdoba, Argentina.  ¿Cuántas cabañas tiene? Cuenta con 2 cabañas.  ¿Cuántas personas pueden alojarse? Cada cabaña tiene capacidad para 2 personas.  ¿Tiene pileta? No, el alojamiento no cuenta con pileta.  ¿Tiene parrilla? No, el alojamiento no cuenta con parrilla.  ¿Tiene Wi-Fi? Sí, cada cabaña cuenta con Wi-Fi.  ¿Tiene estacionamiento? Sí, cuenta con estacionamiento.  ¿Se permiten mascotas? Según las condiciones simuladas del proyecto, no se permiten mascotas.  ¿El desayuno está incluido? No, el desayuno no está incluido.  ¿Cómo puedo reservar? El huésped debe enviar sus fechas, nombre y cantidad de personas. La reserva queda pendiente de confirmación por parte del responsable.  8. REGLAS GENERALES PARA EL AGENTE  - Responder siempre en español. - Mantener un tono cordial, cálido y profesional. - No inventar información. - Diferenciar las condiciones reales del alojamiento de los datos ficticios de simulación. - No confirmar reservas ni disponibilidad sin autorización. - Si no encuentra una respuesta en la base de conocimientos, derivar la consulta a una persona responsable. - Priorizar la experiencia del huésped y facilitar el proceso de reserva.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9dd9dcb2-64fd-475a-865a-8b37813af614",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "documents",
+          "cachedResultName": "documents",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        16
+      ],
+      "id": "347b92f8-9d49-4141-9485-d1705a07af25",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "nu2UWPLmpYYu3vWZ",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.contenido }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        240
+      ],
+      "id": "dac3df19-5ba9-40bb-8753-5af88fe9e806",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        480,
+        224
+      ],
+      "id": "ceb303c4-f71c-41f2-9e42-c7ef3cb3b110",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J1glm5tiiYiUstrF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "AQ.Ab8RN6LbtfLdHrcEPSLicBiiW_Ki-Bvjlt05zJ-x8YQ7-ng96A"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"models/gemini-embedding-001\",\n  \"content\": {\n    \"parts\": [\n      {\n        \"text\": \"Refugios del Monte es un alojamiento turístico ubicado en Villa Yacanto de Calamuchita, Córdoba.\"\n      }\n    ]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        800,
+        16
+      ],
+      "id": "7b0ecb02-3bb4-42d6-9abf-8a874ce9784b",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ec0564ee-829e-4ad7-93ec-940bc33c1b53",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8b82038e5f3b4002149d852ce761ab7ecd40a56b7eea3fbd928132e24b356575"
+  },
+  "nodeGroups": [],
+  "id": "oFQdtraEVquDs5v9",
+  "tags": []
+}
